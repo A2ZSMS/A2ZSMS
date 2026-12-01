@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import blogsData from "../../../../public/data/blog.json";
 import meta from "../../../../public/data/metadata.json";
 import BlogRelated, { BlogSchema } from "@/app/Component/Blogs/BlogRelated";
+import QuickAnswers from "@/app/Component/Blogs/QuickAnswers";
 
 // Import blog components directly
 import Dec13 from "@/app/Component/Blogs/December/Dec13";
@@ -223,6 +224,7 @@ export default async function BlogPost({ params }) {
     <>
       <BlogSchema blog={blog} />
       <BlogComponent />
+      <QuickAnswers slug={blog.slug} />
       <BlogRelated blog={blog} allBlogs={blogsData} />
     </>
   );
