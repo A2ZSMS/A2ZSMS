@@ -57,5 +57,12 @@ export const ChatbotFaqData = {
         "For complex queries beyond its AI capabilities, the chatbot can seamlessly transfer conversations to human agents while providing them with conversation context for continuity.",
       icon: "bi-headset",
     },
+    {
+      id: 9,
+      question: "Can A2ZSMS automate WhatsApp business workflows and connect them to my CRM?",
+      answer:
+        "Yes. Our AI WhatsApp chatbot runs on the official WhatsApp Business API and connects to your CRM, so it can capture and qualify leads, answer common questions 24/7, send follow-ups and pass complex chats to your team with the full conversation history.",
+      icon: "bi-diagram-3",
+    },
   ],
 };
