@@ -161,7 +161,8 @@ const Hero = () => {
             </span>
           </p>
           <p className={styles.heroSub}>
-            Promotional, transactional and OTP SMS from one platform. Use our
+            A bulk SMS provider and sender for Indian businesses. Send
+            promotional, transactional and OTP SMS from one platform using our
             own panel, API or SMPP, with DLT setup help from our team.
           </p>
           <ul className={styles.heroTrust}>
@@ -468,6 +469,14 @@ const FAQS = [
   {
     q: "How much does bulk SMS cost?",
     a: "The price per SMS depends on the type (promotional, transactional or OTP) and how many messages you send each month. Higher volume means a lower rate. Fill in the form and our team calls you back with your exact price.",
+  },
+  {
+    q: "How do I send bulk SMS with A2ZSMS?",
+    a: "Share your requirement, complete DLT registration with our help, then send from our SMS panel or connect your website, app or CRM through our API or SMPP. In the panel you can schedule campaigns and track delivery reports.",
+  },
+  {
+    q: "Can my bulk SMS show my brand name as the sender?",
+    a: "Yes. Transactional and OTP SMS go out with your own sender ID once it is registered on DLT. Our team helps you register your sender ID and message templates.",
   },
   {
     q: "What is DLT?",
