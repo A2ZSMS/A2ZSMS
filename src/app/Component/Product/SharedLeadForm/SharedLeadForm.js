@@ -259,6 +259,7 @@ const SharedLeadForm = ({
   const [submitError, setSubmitError] = useState("");
   const [agreed,      setAgreed]      = useState(false);
   const [agreeError,  setAgreeError]  = useState("");
+  const [botDropped,  setBotDropped]  = useState(false); // fake success for silent drops
 
   const router        = useRouter();
   const mountTime     = useRef(Date.now());
@@ -372,10 +373,12 @@ const SharedLeadForm = ({
     });
     if (quality.silent) {
       console.log('[SharedLeadForm] SILENT DROP:', quality.flagReason, '— honeypot or form-filled-too-fast (< 800ms). Fake success shown, NO backend calls fired.');
-      // Silent drop for honeypot / bot-fast fill — fake success by redirecting
+      // Silent drop for honeypot / bot-fast fill — fake success shown in place.
+      // No redirect: the thank-you page view is the Google Ads lead conversion,
+      // so sending bots there made Google count (and bid for) bot traffic.
       isSubmitting.current = false;
       setLoading(false);
-      router.push(thankYouUrl);
+      setBotDropped(true);
       return;
     }
     if (quality.block) {
@@ -486,6 +489,15 @@ const SharedLeadForm = ({
   };
 
   // ── Render ──────────────────────────────────────────────────────────────────
+  if (botDropped) {
+    return (
+      <div className={styles.formCard} id={formId}>
+        <h4 className={styles.formTitle}>Thank you!</h4>
+        <p className={styles.formSub}>We have received your details. Our team will contact you shortly.</p>
+      </div>
+    );
+  }
+
   return (
     <div className={styles.formCard} id={formId}>
       {showCountdown && <CountdownTimer styles={styles} />}

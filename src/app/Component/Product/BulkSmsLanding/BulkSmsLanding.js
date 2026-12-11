@@ -61,7 +61,6 @@ const LeadForm = ({ formId = "get-started" }) => (
     showMessage={false}
     privacyFooter="DLT registered · Bengaluru, Karnataka"
     errorContact="Please call us at +91 84310 86185 or try again."
-    requireEmail={false}
   />
 );
 

@@ -73,11 +73,19 @@ export function BlogSchema({ blog }) {
 export default function BlogRelated({ blog, allBlogs }) {
   const topic = topicOf(blog);
   const service = SERVICE_BY_TOPIC[topic];
-  const others = allBlogs.filter((b) => b.slug !== blog.slug);
-  const sameTopic = others.filter((b) => topicOf(b) === topic);
-  // Same-topic posts first, then the newest posts to fill up to 3
-  const related = [...sameTopic, ...others.filter((b) => !sameTopic.includes(b))]
-    .slice(0, 3);
+  // Rotate through the list starting after the current post, so every post
+  // gets linked from several others (not just the first few in blog.json).
+  const rotate = (list) => {
+    const i = list.findIndex((b) => b.slug === blog.slug);
+    return [...list.slice(i + 1), ...list.slice(0, Math.max(i, 0))].filter(
+      (b) => b.slug !== blog.slug
+    );
+  };
+  const sameTopic = rotate(allBlogs.filter((b) => topicOf(b) === topic || b.slug === blog.slug));
+  const otherTopics = rotate(allBlogs).filter((b) => !sameTopic.includes(b));
+  const picks = [...sameTopic, ...otherTopics];
+  const related = picks.slice(0, 3);
+  const more = picks.slice(3, 9);
 
   return (
     <section className="container py-5 border-top">
@@ -114,6 +122,20 @@ export default function BlogRelated({ blog, allBlogs }) {
           </div>
         ))}
       </div>
+      {more.length > 0 && (
+        <div className="mb-4">
+          <h3 className="h6 fw-bold mb-2">More guides</h3>
+          <ul className="mb-0">
+            {more.map((b) => (
+              <li key={b.slug} className="mb-1">
+                <Link prefetch={false} href={`/blogs/${b.slug}/`}>
+                  {b.title.trim()}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <div className="text-center">
         <Link prefetch={false} href="/blogs/" className="btn btn-outline-primary">
           View all articles
