@@ -73,6 +73,8 @@ import Oct30 from "@/app/Component/Blogs/Oct2026/Oct30";
 import Nov14 from "@/app/Component/Blogs/Nov2026/Nov14";
 import Nov21 from "@/app/Component/Blogs/Nov2026/Nov21";
 import Nov28 from "@/app/Component/Blogs/Nov2026/Nov28";
+import Dec12 from "@/app/Component/Blogs/Dec2026/Dec12";
+
 
 
 
@@ -148,6 +150,7 @@ const BlogComponents = {
   nov14: Nov14,
   nov21: Nov21,
   nov28: Nov28,
+  dec12: Dec12,
 };
 
 // ✅ Add this function to generate static pages
